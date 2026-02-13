@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أذكار بعد الصلاة 🕌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Tajawal", sans-serif;
+        }
+        
+        body {
+            background: #e3f2fd;
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1976D2, #42A5F5);
+            padding: 20px 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(25, 118, 210, 0.3);
+            position: relative;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        
+        .back-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .stats {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-right: 4px solid #1976D2;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #1976D2;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 15px;
+        }
+        
+        .zekr-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border-right: 4px solid #1976D2;
+            transition: all 0.3s;
+        }
+        
+        .zekr-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(25, 118, 210, 0.15);
+        }
+        
+        .zekr-card.completed {
+            background: #f1f8e9;
+            border-right-color: #4CAF50;
+        }
+        
+        .zekr-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            padding: 18px;
+            background: #e1f5fe;
+            border-radius: 12px;
+            border-bottom: 2px solid #b3e5fc;
+        }
+        
+        .ayat-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            padding: 18px;
+            background: #e8eaf6;
+            border-radius: 12px;
+            border-bottom: 2px solid #c5cae9;
+            border-right: 3px solid #3f51b5;
+        }
+        
+        .counter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0 10px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 50px;
+        }
+        
+        .counter-info {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        
+        .counter-display {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #1976D2;
+            min-width: 120px;
+            text-align: center;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+        
+        .counter-max {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .counter-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .counter-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            background: #1976D2;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(25, 118, 210, 0.3);
+            transition: transform 0.2s;
+        }
+        
+        .counter-btn.minus {
+            background: #ff6b6b;
+        }
+        
+        .counter-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .progress {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to left, #4CAF50, #8BC34A);
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+        
+        .note-section {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-right: 4px solid #1976D2;
+            text-align: center;
+        }
+        
+        .note-title {
+            color: #0d47a1;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .note-text {
+            color: #1565c0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 15px;
+            border-top: 2px solid #1976D2;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .footer-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #1976D2;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .footer-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .footer-btn.reset {
+            background: #f44336;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 18px 25px;
+            border-radius: 15px;
+            z-index: 1000;
+            display: none;
+            animation: fadeIn 0.3s;
+            max-width: 90%;
+            text-align: center;
+            border-bottom: 4px solid #1976D2;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -40%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        
+        .toast.show {
+            display: block;
+        }
+        
+        @media (max-width: 480px) {
+            .zekr-text, .ayat-text {
+                font-size: 1.15rem;
+                padding: 15px;
+            }
+            
+            .counter {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .counter-display {
+                font-size: 2rem;
+                min-width: 100px;
+            }
+            
+            .counter-max {
+                font-size: 1.1rem;
+            }
+            
+            .counter-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+            
+            .footer {
+                padding: 10px;
+            }
+            
+            .footer-btn {
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .note-title {
+                font-size: 1.1rem;
+            }
+            
+            .note-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <a href="javascript:history.back()" class="back-btn">←</a>
+        <h1>🕌 أذكار بعد الصلاة</h1>
+    </div>
+    
+    <div class="stats" id="stats">
+        <div class="stat-item">
+            <div class="stat-value" id="completedCount">0</div>
+            <div class="stat-label">مكتمل</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-label">تسبيحة</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="percentage">0%</div>
+            <div class="stat-label">تقدم</div>
+        </div>
+    </div>
+    
+    <div class="content" id="azkarList"></div>
+    
+    <div class="footer">
+        <button class="footer-btn" onclick="completeAll()">
+            ✅ تحديد الكل
+        </button>
+        <button class="footer-btn reset" onclick="resetAll()">
+            🔄 إعادة تعيين
+        </button>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // أذكار بعد الصلاة - بلون أزرق بالكامل
+        const prayerAzkar = [
+            {
+                id: 1,
+                text: "أَسْـتَغْفِرُ الله، أَسْـتَغْفِرُ الله، أَسْـتَغْفِرُ الله.\nاللّهُـمَّ أَنْـتَ السَّلامُ ، وَمِـنْكَ السَّلام ، تَبارَكْتَ يا ذا الجَـلالِ وَالإِكْـرام",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 2,
+                text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شئ قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه ، له النعمة وله الفضل ، وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 3,
+                text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 4,
+                text: "سُبْحَانَ اللَّهِ",
+                times: 33,
+                current: 0
+            },
+            {
+                id: 5,
+                text: "الْحَمْدُ لِلَّهِ",
+                times: 33,
+                current: 0
+            },
+            {
+                id: 6,
+                text: "اللَّهُ أَكْبَرُ",
+                times: 33,
+                current: 0
+            },
+            {
+                id: 7,
+                text: "لا إله إلا الله وحـده لا شريك له، له الملك وله الحمد، وهو على كل شيء قـدير",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 8,
+                text: "لا إله إلا الله وحده لا شريك له ، له الملك وله الحمد ، يحيي ويميت وهو على كل شئ قدير",
+                times: 10,
+                current: 0
+            },
+            {
+                id: 9,
+                text: "اللهم أعني علي ذكرك وشكرك وحسن عبادتك",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 10,
+                text: "اللهم أجرني من النار",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 11,
+                text: "اللهم إني أسألك علماً نافعاً ، ورزقاً طيباً ، وعملاً متقبلاً",
+                times: 1,
+                current: 0
+            },
+            {
+                id: 12,
+                text: "اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+                times: 1,
+                current: 0
+            }
+        ];
+
+        // تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            renderAzkar();
+            updateStats();
+        });
+
+        // عرض الأذكار
+        function renderAzkar() {
+            const container = document.getElementById('azkarList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            prayerAzkar.forEach((zekr, index) => {
+                const percent = (zekr.current / zekr.times) * 100;
+                const isCompleted = zekr.current >= zekr.times;
+                
+                const card = document.createElement('div');
+                card.className = `zekr-card ${isCompleted ? 'completed' : ''}`;
+                
+                // نص عادي أو آية الكرسي
+                let textClass = 'zekr-text';
+                if (index === 11) textClass = 'ayat-text';
+                
+                card.innerHTML = `
+                    <div class="${textClass}">${zekr.text.replace(/\n/g, '<br>')}</div>
+                    
+                    <div class="counter">
+                        <div class="counter-info">
+                            <span class="counter-display">${zekr.current}</span>
+                            <span class="counter-max">/ ${zekr.times}</span>
+                        </div>
+                        
+                        <div class="counter-buttons">
+                            <button class="counter-btn minus" onclick="decrease(${zekr.id})">−</button>
+                            <button class="counter-btn" onclick="increase(${zekr.id})">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="progress">
+                        <div class="progress-fill" style="width: ${percent}%"></div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // رسالة النهاية
+            const noteCard = document.createElement('div');
+            noteCard.className = 'note-section';
+            noteCard.innerHTML = `
+                <div class="note-title">
+                    <span>🕌</span> تم الانتهاء من أذكار بعد الصلاة
+                </div>
+                <div class="note-text">
+                    حافظ على الأذكار بعد كل صلاة تنل الأجر والثواب
+                </div>
+            `;
+            container.appendChild(noteCard);
+        }
+
+        // زيادة العداد
+        function increase(id) {
+            const zekr = prayerAzkar.find(z => z.id === id);
+            if (zekr && zekr.current < zekr.times) {
+                zekr.current++;
+                saveProgress();
+                renderAzkar();
+                updateStats();
+                
+                if (zekr.current >= zekr.times) {
+                    showToast('✅ تم إكمال الذكر!');
+                    if (navigator.vibrate) navigator.vibrate(100);
+                }
+            }
+        }
+
+        // تقليل العداد
+        function decrease(id) {
+            const zekr = prayerAzkar.find(z => z.id === id);
+            if (zekr && zekr.current > 0) {
+                zekr.current--;
+                saveProgress();
+                renderAzkar();
+                updateStats();
+            }
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            const completed = prayerAzkar.filter(z => z.current >= z.times).length;
+            const total = prayerAzkar.length;
+            const totalCount = prayerAzkar.reduce((sum, z) => sum + z.current, 0);
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = totalCount;
+            document.getElementById('percentage').textContent = percentage + '%';
+            
+            document.title = `أذكار بعد الصلاة (${completed}/${total}) 🕌`;
+        }
+
+        // تحديد الكل
+        function completeAll() {
+            prayerAzkar.forEach(zekr => {
+                zekr.current = zekr.times;
+            });
+            saveProgress();
+            renderAzkar();
+            updateStats();
+            showToast('✅ تم تحديد جميع الأذكار!\nنلت الأجر كاملاً إن شاء الله');
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+        }
+
+        // إعادة تعيين الكل
+        function resetAll() {
+            if (confirm('هل تريد إعادة تعيين جميع العدادات؟')) {
+                prayerAzkar.forEach(zekr => {
+                    zekr.current = 0;
+                });
+                saveProgress();
+                renderAzkar();
+                updateStats();
+                showToast('🔄 تم إعادة تعيين جميع الأذكار');
+            }
+        }
+
+        // عرض رسالة
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }
+        }
+
+        // حفظ التقدم
+        function saveProgress() {
+            localStorage.setItem('prayerAzkar_complete', JSON.stringify(
+                prayerAzkar.map(z => ({ id: z.id, current: z.current }))
+            ));
+        }
+
+        // تحميل التقدم
+        function loadProgress() {
+            const saved = localStorage.getItem('prayerAzkar_complete');
+            if (saved) {
+                try {
+                    const savedData = JSON.parse(saved);
+                    savedData.forEach(item => {
+                        const zekr = prayerAzkar.find(z => z.id === item.id);
+                        if (zekr) zekr.current = item.current;
+                    });
+                } catch (e) {
+                    console.error('خطأ في تحميل التقدم');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🌙 تحدي رمضان - 30 يوم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============ قياسات الهاتف فقط ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        /* الهيدر مع زر الرجوع */
+        .header {
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: white;
+            padding: 20px 16px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            position: relative;
+        }
+
+        /* زر الرجوع في الهيدر */
+        .home-back-btn {
+            position: absolute;
+            top: 20px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+            text-decoration: none;
+        }
+
+        .home-back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* شريط التقدم العام */
+        .overall-progress {
+            background: white;
+            padding: 16px;
+            margin: 16px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .progress-percent {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 14px;
+            background: #eff6ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .overall-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .overall-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #3b82f6);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ============ شبكة الأيام - 3 أعمدة للهاتف ============ */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 16px;
+        }
+
+        .day-card {
+            background: white;
+            padding: 14px 6px;
+            border-radius: 14px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgb(90, 128, 218);
+            border: 1.5px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            min-height: 100px;
+        }
+
+        .day-card:active {
+            background: #f8fafc;
+            transform: scale(0.97);
+        }
+
+        .day-card.completed {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border: none;
+        }
+
+        .day-card.completed .day-number,
+        .day-card.completed .day-label,
+        .day-card.completed div {
+            color: white;
+        }
+
+        .day-card.active {
+            border: 2px solid #2563eb;
+            background: #eff6ff;
+        }
+
+        .day-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #182539;
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .day-label {
+            font-size: 12px;
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .day-card.completed .day-label {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .day-status {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-completed {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .status-active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .status-pending {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .status-locked {
+            background: #94a3b8;
+            color: white;
+        }
+
+        .check-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            color: white;
+            background: #22c55e;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        /* زر إعادة التعيين */
+        .reset-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 40px;
+            margin: 10px auto 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: calc(100% - 32px);
+            max-width: 280px;
+            border: none;
+            outline: none;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.96);
+            background: #dc2626;
+        }
+
+        /* ============ صفحة اليوم - تحديات عادية ============ */
+        .day-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: none;
+            overflow-y: auto;
+            animation: slideIn 0.25s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .day-page-content {
+            padding: 16px;
+            padding-bottom: 30px;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: white;
+            border-bottom: 1px solid #f1f5f9;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .back-btn {
+            background: #f1f5f9;
+            color: #142238;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .back-btn:active {
+            background: #e2e8f0;
+            transform: scale(0.92);
+        }
+
+        .day-title {
+            font-size: 22px;
+            color: #0f172a;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        /* موضوع اليوم */
+        .day-theme {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .day-theme strong {
+            font-size: 16px;
+            display: block;
+            margin-bottom: 10px;
+            color: #facc15;
+        }
+
+        /* شريط تقدم اليوم */
+        .progress-section {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 16px 0;
+            border: 1px solid #f1f5f9;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #729dd9;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* ============ تحديات عادية - بدون نقاط ============ */
+        .challenges-list {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .challenge-item {
+            background: white;
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1.5px solid #f1f5f9;
+        }
+
+        .challenge-item:active {
+            background: #f8fafc;
+        }
+
+        .challenge-item.completed {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: white;
+            flex-shrink: 0;
+            background: white;
+        }
+
+        .checkbox:active {
+            transform: scale(0.9);
+        }
+
+        .checkbox.checked {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: white;
+        }
+
+        .challenge-content {
+            flex: 1;
+        }
+
+        .challenge-title {
+            font-weight: 600;
+            color: #16213b;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .challenge-desc {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* رسالة التنبيه */
+        .alert-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 24px 20px;
+            border-radius: 24px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: calc(100% - 40px);
+            max-width: 300px;
+            border-top: 5px solid #f59e0b;
+        }
+
+        .alert-icon {
+            font-size: 42px;
+            color: #f59e0b;
+        }
+
+        .alert-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #8ca7e8;
+        }
+
+        .alert-text {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .alert-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            width: 100%;
+            max-width: 180px;
+        }
+
+        .alert-btn:active {
+            background: #2563eb;
+            transform: scale(0.96);
+        }
+
+        /* رسالة إعادة التعيين */
+        .reset-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #22c55e;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(34,197,94,0.25);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            animation: slideUp 0.3s ease;
+            width: calc(100% - 40px);
+            max-width: 300px;
+            justify-content: center;
+        }
+
+        @keyframes slideUp {
+            from { bottom: 0; opacity: 0; }
+            to { bottom: 20px; opacity: 1; }
+        }
+
+        /* تحسين للشاشات الصغيرة جداً */
+        @media (max-width: 360px) {
+            .days-grid {
+                gap: 8px;
+                padding: 12px;
+            }
+            
+            .day-card {
+                padding: 12px 4px;
+                min-height: 90px;
+            }
+            
+            .day-number {
+                font-size: 22px;
+            }
+            
+            .day-label {
+                font-size: 11px;
+            }
+            
+            .day-status {
+                font-size: 10px;
+                padding: 3px 6px;
+            }
+            
+            .home-back-btn {
+                top: 15px;
+                right: 12px;
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+
+        /* تحسين للهواتف المتوسطة */
+        @media (max-width: 480px) {
+            .home-back-btn {
+                top: 18px;
+                right: 14px;
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- الصفحة الرئيسية - مع زر الرجوع -->
+<div class="header">
+    <!-- زر الرجوع إلى الصفحة الرئيسية -->
+    <a href="javascript:history.back()" class="home-back-btn">
+        <i class="fas fa-arrow-right"></i>
+    </a>
+    <h1>🌙 تحدي رمضان</h1>
+    <p>30 يوم من العبادات والعادات الإيجابية</p>
+</div>
+
+<!-- شريط التقدم العام -->
+<div class="overall-progress">
+    <div class="progress-header">
+        <span class="progress-title">📊 تقدمك في التحدي</span>
+        <span class="progress-percent" id="overallPercent">0%</span>
+    </div>
+    <div class="overall-progress-bar">
+        <div class="overall-progress-fill" id="overallProgressFill"></div>
+    </div>
+    <div class="stats">
+        <span><i class="fas fa-calendar-check"></i> <span id="completedDaysCount">0</span>/30 يوم</span>
+        <span><i class="fas fa-star"></i> مكتمل</span>
+    </div>
+</div>
+
+<!-- شبكة الأيام - 3 أعمدة -->
+<div class="days-grid" id="daysGrid"></div>
+
+<!-- زر إعادة التعيين -->
+<button class="reset-btn" onclick="resetProgress()">
+    <i class="fas fa-redo-alt"></i> إعادة تعيين التحدي
+</button>
+
+<!-- رسالة التنبيه -->
+<div id="previousDayAlert" class="alert-message">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-title">أكمل التحدي السابق</div>
+    <div class="alert-text" id="alertText">يجب إكمال جميع تحديات اليوم السابق أولاً</div>
+    <button class="alert-btn" onclick="closeAlert()">حسناً</button>
+</div>
+
+<!-- رسالة إعادة التعيين -->
+<div id="resetNotification" class="reset-notification">
+    <i class="fas fa-check-circle"></i>
+    تم إعادة تعيين التحدي بنجاح
+</div>
+
+<!-- صفحة اليوم - تحديات عادية -->
+<div class="day-page" id="dayPage">
+    <div class="day-header">
+        <button class="back-btn" onclick="closeDayPage()">←</button>
+        <div class="day-title" id="pageTitle">اليوم الأول</div>
+    </div>
+    
+    <div class="day-page-content">
+        <div class="day-theme" id="dayTheme">
+            <strong>🌅 اليوم الأول: بداية الرحلة</strong>
+            رمضان شهر القرآن، اجعل له ورداً يومياً
+        </div>
+        
+        <div class="progress-section">
+            <div class="progress-label">
+                <span><i class="fas fa-tasks"></i> تقدم اليوم</span>
+                <span id="progressPercentage">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div id="challengesList" class="challenges-list"></div>
+    </div>
+</div>
+
+<script>
+    // ============ تحديات مخصصة لكل يوم - بدون نقاط ============
+    const challengesData = {
+        1: {
+            theme: "🌅 اليوم الأول: بداية الرحلة",
+            quote: "رمضان شهر القرآن، اجعل له ورداً يومياً",
+            challenges: [
+                { title: "صلاة الفجر في المسجد", desc: "قول سبحان الله و بحمده 100 مرة", completed: false },
+                { title: "قراءة جزء من القرآن", desc: "اقرأ جزءاً كاملاً من القرآن الكريم", completed: false },
+                { title: "الإفطار على تمر", desc: "افطر على تمر كما كان النبي ﷺ يفعل", completed: false }
+            ]
+        },
+        2: {
+            theme: "📖 اليوم الثاني: مع القرآن",
+            quote: "خيركم من تعلم القرآن وعلمه",
+            challenges: [
+                { title: "تلاوة سورة الكهف", desc: "أداء صلاة الضحى    ", completed: false },
+                { title: "حفظ 3 آيات جديدة", desc: "احفظ 3 آيات من القرآن الكريم", completed: false },
+                { title: "الاستماع للقرآن", desc: "استمع لتلاوة خاشعة لمدة 15 دقيقة", completed: false }
+            ]
+        },
+        3: {
+            theme: "🤲 اليوم الثالث: الدعاء والذكر",
+            quote: "الدعاء هو العبادة",
+            challenges: [
+                { title: "أذكار الصباح والمساء", desc: "اقرأ أذكار الصباح والمساء كاملة", completed: false },
+                { title: "الدعاء في السجود", desc: "أطل الدعاء في سجودك", completed: false },
+                { title: "الاستغفار 100 مرة", desc: "استغفر الله 100 مرة", completed: false }
+            ]
+        },
+        4: {
+            theme: "💝 اليوم الرابع: الصدقة والعطاء",
+            quote: "الصدقة تطفئ الخطيئة كما يطفئ الماء النار",
+            challenges: [
+                { title: "التصدق بمبلغ ولو قليل", desc: "تصدق ولو بدرهم واحد", completed: false },
+                { title: "إفطار صائم", desc: "ساهم في إفطار صائم", completed: false },
+                { title: "كفالة يتيم", desc: "تبرع لكفالة يتيم ولو بمبلغ رمزي", completed: false }
+            ]
+        },
+        5: {
+            theme: "👨‍👩‍👧‍👦 اليوم الخامس: صلة الرحم",
+            quote: "من كان يؤمن بالله واليوم الآخر فليصل رحمه",
+            challenges: [
+                { title: "الاتصال بالوالدين", desc: "اتصل بوالديك واطمئن عليهما", completed: false },
+                { title: "زيارة الأقارب", desc: "زر أحد أقاربك أو اتصل به", completed: false },
+                { title: "مصالحة", desc: "تصالح مع شخص بينك وبينه خصام", completed: false }
+            ]
+        },
+        6: {
+            theme: "🕌 اليوم السادس: عمارة المساجد",
+            quote: "من بنى مسجداً لله بنى الله له بيتاً في الجنة",
+            challenges: [
+                { title: "صلاة العشاء والفجر في المسجد", desc: "صل العشاء والفجر جماعة في المسجد", completed: false },
+                { title: "تنظيف المسجد", desc: "ساهم في تنظيف المسجد", completed: false },
+                { title: "تكبيرات المسجد", desc: "كبر مع المؤذن وردد خلفه", completed: false }
+            ]
+        },
+        7: {
+            theme: "💪 اليوم السابع: قوة الإرادة",
+            quote: "أحب الأعمال إلى الله أدومها وإن قل",
+            challenges: [
+                { title: "الاستيقاظ للسحور", desc: "استيقظ قبل الفجر لتناول السحور", completed: false },
+                { title: "صلاة الوتر", desc: "صل الوتر قبل النوم", completed: false },
+                { title: "الامتناع عن الغيبة", desc: "لا تغتب أحداً اليوم", completed: false }
+            ]
+        },
+        8: {
+            theme: "📚 اليوم الثامن: طلب العلم",
+            quote: "طلب العلم فريضة على كل مسلم",
+            challenges: [
+                { title: "حفظ حديث نبوي", desc: "احفظ حديثاً واحداً من أحاديث النبي ﷺ", completed: false },
+                { title: "قراءة كتاب", desc: "اقرأ 10 صفحات من كتاب إسلامي", completed: false },
+                { title: "حضور درس علم", desc: "احضر درساً علمياً في المسجد أو عبر الإنترنت", completed: false }
+            ]
+        },
+        9: {
+            theme: "❤️ اليوم التاسع: التسامح",
+            quote: "اعفُ يعفُ الله عنك",
+            challenges: [
+                { title: "العفو عن مسيء", desc: "سامح من أساء إليك", completed: false },
+                { title: "عدم الغضب", desc: "تحكم في غضبك اليوم", completed: false },
+                { title: "الاعتذار", desc: "اعتذر إن أخطأت في حق أحد", completed: false }
+            ]
+        },
+        10: {
+            theme: "🕋 اليوم العاشر: تعظيم الحرمات",
+            quote: "من يعظم شعائر الله فإنها من تقوى القلوب",
+            challenges: [
+                { title: "الصلاة على النبي", desc: "صل على النبي 100 مرة", completed: false },
+                { title: "زيارة المقبرة", desc: "زر المقبرة وتذكر الآخرة", completed: false },
+                { title: "التفكر في خلق الله", desc: "تأمل في خلق السماوات والأرض", completed: false }
+            ]
+        },
+        11: {
+            theme: "🍽️ اليوم الحادي عشر: الصحة والعافية",
+            quote: "نعمتان مغبون فيهما كثير من الناس: الصحة والفراغ",
+            challenges: [
+                { title: "المشي 30 دقيقة", desc: "امشِ لمدة نصف ساعة", completed: false },
+                { title: "الإفطار الصحي", desc: "تناول وجبة إفطار متوازنة", completed: false },
+                { title: "شرب الماء", desc: "اشرب 8 أكواب من الماء", completed: false }
+            ]
+        },
+        12: {
+            theme: "🎁 اليوم الثاني عشر: إدخال السرور",
+            quote: "من نفس عن مؤمن كربة من كرب الدنيا نفس الله عنه كربة من كرب يوم القيامة",
+            challenges: [
+                { title: "إهداء هدية", desc: "أهدِ هدية بسيطة لأحد أفراد عائلتك", completed: false },
+                { title: "زيارة صديق", desc: "زر صديقاً قديماً أو اتصل به", completed: false },
+                { title: "كلمة طيبة", desc: "قل كلمة طيبة لشخص محتاج للتشجيع", completed: false }
+            ]
+        },
+        13: {
+            theme: "📿 اليوم الثالث عشر: ذكر الله",
+            quote: "ألا بذكر الله تطمئن القلوب",
+            challenges: [
+                { title: "التسبيح 300 مرة", desc: "سبح الله 300 مرة (سبحان الله)", completed: false },
+                { title: "التهليل 100 مرة", desc: "قل لا إله إلا الله 100 مرة", completed: false },
+                { title: "الحوقلة", desc: "قل لا حول ولا قوة إلا بالله 100 مرة", completed: false }
+            ]
+        },
+        14: {
+          theme: "📖 اليوم الرابغ العشر: مع القرآن",
+            quote: "خيركم من تعلم القرآن وعلمه",
+            challenges: [
+                { title: "تلاوة سورة الكهف", desc: "أداء صلاة الضحى    ", completed: false },
+                { title: "حفظ 3 آيات جديدة", desc: "احفظ 3 آيات من القرآن الكريم", completed: false },
+                { title: "الاستماع للقرآن", desc: "استمع لتلاوة خاشعة لمدة 15 دقيقة", completed: false }
+            ]
+        },
+        15: {
+            theme: "🏡 اليوم الخامس عشر: بر الوالدين",
+            quote: "رضا الرب في رضا الوالدين",
+            challenges: [
+                { title: "خدمة الوالدين", desc: "قم بخدمة والديك اليوم", completed: false },
+                { title: "تقبيل الرأس", desc: "قبل رأس والديك", completed: false },
+                { title: "الدعاء لهما", desc: "ادعُ لوالديك بالمغفرة والرحمة", completed: false }
+            ]
+        },
+        16: {
+            theme: "🌙 اليوم السادس عشر: قيام الليل",
+            quote: "ينزل ربنا تبارك وتعالى كل ليلة إلى السماء الدنيا",
+            challenges: [
+                { title: "صلاة التهجد", desc: "صل ركعتين في جوف الليل", completed: false },
+                { title: "الدعاء في الثلث الأخير", desc: "ادعُ الله في الثلث الأخير من الليل", completed: false },
+                { title: "الاستيقاظ قبل الفجر", desc: "استيقظ قبل أذان الفجر بساعة", completed: false }
+            ]
+        },
+        17: {
+            theme: "🤝 اليوم السابع عشر: التعاون",
+            quote: "وتعاونوا على البر والتقوى",
+            challenges: [
+                { title: "مساعدة الجيران", desc: "ساعد جيرانك في أمر ما", completed: false },
+                { title: "العمل التطوعي", desc: "شارك في عمل تطوعي", completed: false },
+                { title: "تلبية حاجة", desc: "اقض حاجة أحد المحتاجين", completed: false }
+            ]
+        },
+        18: {
+            theme: "📝 اليوم الثامن عشر: التفكر والتأمل",
+            quote: "إن في خلق السماوات والأرض لآيات لأولي الألباب",
+            challenges: [
+                { title: "التأمل في الطبيعة", desc: "تأمل في خلق الله في الطبيعة", completed: false },
+                { title: "قراءة تفسير آية", desc: "اقرأ تفسير آية واحدة", completed: false },
+                { title: "كتابة نعمة", desc: "اكتب 10 نعم أنعم الله بها عليك", completed: false }
+            ]
+        },
+        19: {
+            theme: "💎 اليوم التاسع عشر: الزهد والقناعة",
+            quote: "اللهم اجعل رزقنا قوتاً",
+            challenges: [
+                { title: "عدم الشكوى", desc: "لا تشتكِ من قلة الرزق اليوم", completed: false },
+                { title: "إصلاح شيء قديم", desc: "أصلح شيئاً قديماً بدل شراء جديد", completed: false },
+                { title: "شكر النعم", desc: "اسجد شكراً لله على نعمه", completed: false }
+            ]
+        },
+        20: {
+            theme: "🕊️ اليوم العشرون: السلام والإصلاح",
+            quote: "والصلح خير",
+            challenges: [
+                { title: "إفشاء السلام", desc: "سلم على 10 أشخاص اليوم", completed: false },
+                { title: "الإصلاح بين متخاصمين", desc: "حاول الإصلاح بين شخصين متخاصمين", completed: false },
+                { title: "الابتسامة", desc: "ابتسم في وجوه الناس", completed: false }
+            ]
+        },
+        21: {
+            theme: "🔑 اليوم الحادي والعشرون: ليلة القدر",
+            quote: "ليلة القدر خير من ألف شهر",
+            challenges: [
+                { title: "إحياء الليالي الوترية", desc: "قم الليالي الوترية في العشر الأواخر", completed: false },
+                { title: "دعاء ليلة القدر", desc: "أكثر من دعاء 'اللهم إنك عفو كريم تحب العفو فاعف عني'", completed: false },
+                { title: "الاعتكاف", desc: "اعتكف في المسجد ولو ساعة", completed: false }
+            ]
+        },
+        22: {
+            theme: "📖 اليوم الثاني والعشرون: ختم القرآن",
+            quote: "القرآن حجة لك أو عليك",
+            challenges: [
+                { title: "إتمام جزءين", desc: "اقرأ جزئين من القرآن", completed: false },
+                { title: "مراجعة الحفظ", desc: "راجع 5 صفحات من حفظك", completed: false },
+                { title: "الاستماع لختمة", desc: "استمع لختمة قرآن كاملة", completed: false }
+            ]
+        },
+        23: {
+            theme: "💞 اليوم الثالث والعشرون: العشر الأواخر",
+            quote: "كان النبي ﷺ إذا دخل العشر الأواخر شد مئزره وأحيا ليله وأيقظ أهله",
+            challenges: [
+                { title: "إيقاظ الأهل", desc: "أيقظ أهلك لصلاة الليل", completed: false },
+                { title: "الاجتهاد في العبادة", desc: "زد من عبادتك في هذه الليالي المباركة", completed: false },
+                { title: "صدقة السر", desc: "تصدق بصدقة سر", completed: false }
+            ]
+        },
+        24: {
+            theme: "🕯️ اليوم الرابع والعشرون: نور الهدى",
+            quote: "الله نور السماوات والأرض",
+            challenges: [
+                { title: "صلاة الضحى", desc: "صل صلاة الضحى", completed: false },
+                { title: "سورة الملك", desc: "اقرأ سورة الملك قبل النوم", completed: false },
+                { title: "آية الكرسي", desc: "اقرأ آية الكرسي بعد كل صلاة", completed: false }
+            ]
+        },
+        25: {
+            theme: "🎀 اليوم الخامس والعشرون: الحياء",
+            quote: "الحياء لا يأتي إلا بخير",
+            challenges: [
+                { title: "غض البصر", desc: "غض بصرك عن المحرمات", completed: false },
+                { title: "حفظ اللسان", desc: "لا تتكلم إلا بخير", completed: false },
+                { title: "اللباس المحتشم", desc: "ارتدِ ملابس محتشمة", completed: false }
+            ]
+        },
+        26: {
+            theme: "🤲 اليوم السادس والعشرون: ساعة الاستجابة",
+            quote: "في يوم الجمعة ساعة لا يوافقها عبد مسلم وهو قائم يصلي يسأل الله شيئاً إلا أعطاه إياه",
+            challenges: [
+                { title: "قراءة سورة الكهف", desc: "اقرأ سورة الكهف يوم الجمعة", completed: false },
+                { title: "الصلاة على النبي", desc: "أكثر من الصلاة على النبي يوم الجمعة", completed: false },
+                { title: "الدعاء في ساعة الإجابة", desc: "ادعُ الله في آخر ساعة من يوم الجمعة", completed: false }
+            ]
+        },
+        27: {
+            theme: "🌟 اليوم السابع والعشرون: رجاء ليلة القدر",
+            quote: "تحروا ليلة القدر في الوتر من العشر الأواخر",
+            challenges: [
+                { title: "قيام ليلة 27", desc: "قم ليلة 27 إيماناً واحتساباً", completed: false },
+                { title: "صدقة ليلة القدر", desc: "تصدق بصدقة خاصة في هذه الليلة", completed: false },
+                { title: "ختم القرآن", desc: "اختم القرآن في هذه الليلة المباركة", completed: false }
+            ]
+        },
+        28: {
+            theme: "📿 اليوم الثامن والعشرون: الاستغفار",
+            quote: "فقلت استغفروا ربكم إنه كان غفاراً",
+            challenges: [
+                { title: "الاستغفار 1000 مرة", desc: "استغفر الله 1000 مرة", completed: false },
+                { title: "التوبة النصوح", desc: "تب إلى الله توبة صادقة", completed: false },
+                { title: "ترك المعصية", desc: "أقلع عن ذنب كنت تفعله", completed: false }
+            ]
+        },
+        29: {
+            theme: "💧 اليوم التاسع والعشرون: الدمع والخشوع",
+            quote: "وإذا سمعوا ما أنزل إلى الرسول ترى أعينهم تفيض من الدمع",
+            challenges: [
+                { title: "البكاء من خشية الله", desc: "لا تتكلم إلا بخير", completed: false },
+                { title: "الخشوع في الصلاة", desc: "ركز في صلاتك وتدبر ما تقرأ", completed: false },
+                { title: "زيارة المريض", desc: "زر مريضاً وادعُ له بالشفاء", completed: false }
+            ]
+        },
+        30: {
+            theme: "🎉 اليوم الثلاثون: يوم الجائزة",
+            quote: "للصائم فرحتان: فرحة عند فطره، وفرحة عند لقاء ربه",
+            challenges: [
+                { title: "زكاة الفطر", desc: "أخرج زكاة الفطر قبل صلاة العيد", completed: false },
+                { title: "التكبير", desc: "كبر من غروب شمس آخر يوم في رمضان", completed: false },
+                { title: "الدعاء بالقبول", desc: "ادعُ الله أن يتقبل منا ومنكم صالح الأعمال", completed: false }
+            ]
+        }
+    };
+
+    // تحميل البيانات المحفوظة
+    let challengeProgress = JSON.parse(localStorage.getItem('ramadanChallenge')) || {
+        completedDays: {},
+        currentDay: 1,
+        lastUpdated: new Date().toISOString()
+    };
+
+    // دمج البيانات المحفوظة
+    function loadSavedProgress() {
+        for (let day in challengeProgress.completedDays) {
+            if (challengeProgress.completedDays[day] && challengesData[day]) {
+                const dayChallenges = challengeProgress.completedDays[day].challenges;
+                if (dayChallenges) {
+                    challengesData[day].challenges.forEach((challenge, index) => {
+                        if (dayChallenges[index]) {
+                            challenge.completed = dayChallenges[index].completed || false;
+                        }
+                    });
+                }
+            }
+        }
+    }
+
+    // حفظ التقدم
+    function saveProgress() {
+        challengeProgress.completedDays = {};
+        for (let day = 1; day <= 30; day++) {
+            if (challengesData[day]) {
+                const dayChallenges = challengesData[day].challenges.map(ch => ({
+                    completed: ch.completed || false
+                }));
+                const allCompleted = challengesData[day].challenges.every(ch => ch.completed);
+                challengeProgress.completedDays[day] = {
+                    completed: allCompleted,
+                    challenges: dayChallenges
+                };
+            }
+        }
+        challengeProgress.lastUpdated = new Date().toISOString();
+        localStorage.setItem('ramadanChallenge', JSON.stringify(challengeProgress));
+    }
+
+    // حساب الأيام المكتملة
+    function getCompletedDaysCount() {
+        let count = 0;
+        for (let day = 1; day <= 30; day++) {
+            if (challengesData[day] && challengesData[day].challenges.every(ch => ch.completed)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    // تحديث شريط التقدم العام
+    function updateOverallProgress() {
+        const completedDays = getCompletedDaysCount();
+        const percent = Math.round((completedDays / 30) * 100);
+        document.getElementById('overallPercent').textContent = `${percent}%`;
+        document.getElementById('completedDaysCount').textContent = completedDays;
+        document.getElementById('overallProgressFill').style.width = `${percent}%`;
+    }
+
+    // إنشاء شبكة الأيام - 3 أعمدة
+    function createDaysGrid() {
+        const grid = document.getElementById('daysGrid');
+        grid.innerHTML = '';
+        
+        for (let day = 1; day <= 30; day++) {
+            const isCompleted = challengesData[day] && challengesData[day].challenges.every(ch => ch.completed);
+            const isActive = day === challengeProgress.currentDay && !isCompleted;
+            
+            const dayCard = document.createElement('div');
+            dayCard.className = `day-card ${isCompleted ? 'completed' : ''} ${isActive ? 'active' : ''}`;
+            
+            let statusText = 'متاح';
+            let statusClass = 'status-pending';
+            
+            if (isCompleted) {
+                statusText = 'مكتمل';
+                statusClass = 'status-completed';
+            } else if (isActive) {
+                statusText = 'نشط';
+                statusClass = 'status-active';
+            } else if (day > challengeProgress.currentDay && !isCompleted) {
+                statusText = 'مغلق';
+                statusClass = 'status-locked';
+            }
+            
+            dayCard.innerHTML = `
+                ${isCompleted ? '<div class="check-badge"><i class="fas fa-check"></i></div>' : ''}
+                <div class="day-number">${day}</div>
+                <div class="day-label">يوم ${day}</div>
+                <div class="day-status ${statusClass}">${statusText}</div>
+            `;
+            
+            dayCard.onclick = () => openDay(day);
+            grid.appendChild(dayCard);
+        }
+    }
+
+    // إغلاق التنبيه
+    function closeAlert() {
+        document.getElementById('previousDayAlert').style.display = 'none';
+    }
+
+    // فتح صفحة اليوم - تحديات عادية
+    function openDay(dayNumber) {
+        if (dayNumber > challengeProgress.currentDay && 
+            !challengesData[dayNumber]?.challenges.every(ch => ch.completed)) {
+            
+            const previousDay = dayNumber - 1;
+            document.getElementById('alertText').innerHTML = 
+                `⚠️ يجب إكمال جميع تحديات <strong>اليوم ${previousDay}</strong> أولاً`;
+            document.getElementById('previousDayAlert').style.display = 'flex';
+            return;
+        }
+        
+        document.getElementById('pageTitle').textContent = `اليوم ${dayNumber}`;
+        
+        const dayData = challengesData[dayNumber];
+        if (dayData) {
+            document.getElementById('dayTheme').innerHTML = 
+                `<strong>${dayData.theme}</strong><br><br>${dayData.quote}`;
+            
+            const challenges = dayData.challenges;
+            const list = document.getElementById('challengesList');
+            list.innerHTML = '';
+            
+            let completedCount = 0;
+            
+            challenges.forEach((challenge, index) => {
+                if (challenge.completed) completedCount++;
+                
+                const item = document.createElement('div');
+                item.className = `challenge-item ${challenge.completed ? 'completed' : ''}`;
+                item.innerHTML = `
+                    <div class="checkbox ${challenge.completed ? 'checked' : ''}" 
+                         onclick="toggleChallenge(${dayNumber}, ${index})">
+                        ${challenge.completed ? '✓' : ''}
+                    </div>
+                    <div class="challenge-content">
+                        <div class="challenge-title">${challenge.title}</div>
+                        <div class="challenge-desc">${challenge.desc}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            
+            const progress = (completedCount / challenges.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercentage').textContent = Math.round(progress) + '%';
+        }
+        
+        document.getElementById('dayPage').style.display = 'block';
+    }
+
+    // تبديل حالة التحدي
+    function toggleChallenge(day, index) {
+        if (!challengesData[day]) return;
+        
+        challengesData[day].challenges[index].completed = !challengesData[day].challenges[index].completed;
+        
+        const allCompleted = challengesData[day].challenges.every(ch => ch.completed);
+        if (allCompleted && day === challengeProgress.currentDay) {
+            challengeProgress.currentDay = Math.min(day + 1, 30);
+        }
+        
+        saveProgress();
+        updateOverallProgress();
+        createDaysGrid();
+        openDay(day);
+    }
+
+    // إعادة تعيين التقدم
+    function resetProgress() {
+        for (let day = 1; day <= 30; day++) {
+            if (challengesData[day]) {
+                challengesData[day].challenges.forEach(ch => ch.completed = false);
+            }
+        }
+        
+        challengeProgress = {
+            completedDays: {},
+            currentDay: 1,
+            lastUpdated: new Date().toISOString()
+        };
+        
+        saveProgress();
+        updateOverallProgress();
+        createDaysGrid();
+        closeDayPage();
+        
+        const notification = document.getElementById('resetNotification');
+        notification.style.display = 'flex';
+        setTimeout(() => {
+            notification.style.display = 'none';
+        }, 2500);
+    }
+
+    // إغلاق صفحة اليوم
+    function closeDayPage() {
+        document.getElementById('dayPage').style.display = 'none';
+    }
+
+    // تهيئة الصفحة
+    function init() {
+        loadSavedProgress();
+        updateOverallProgress();
+        createDaysGrid();
+    }
+
+    init();
+</script>
+
+</body>
+</html>

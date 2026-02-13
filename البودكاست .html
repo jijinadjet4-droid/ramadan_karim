@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>البودكاست 🎙️</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    margin:0;
+}
+
+/* زر الرجوع */
+.back-button {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 25px;
+    background: #ff6b6b;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(255,107,107,0.3);
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #ff5252;
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(255,107,107,0.5);
+}
+
+.back-button::before {
+    content: "←";
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+    overflow:hidden;
+    text-decoration: none;
+    color: black;
+    display: block;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    display:block;
+}
+
+.card h3{
+    margin:10px 0;
+    font-size:14px;
+    padding-bottom: 10px;
+}
+
+/* في الشاشات الكبيرة */
+@media(min-width:768px){
+    .container{
+        grid-template-columns:repeat(4,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- زر الرجوع للصفحة الرئيسية -->
+<a href="index.html" class="back-button">رجوع</a>
+
+<div class="container">
+
+<!-- الحلقات مع إضافة عناوين -->
+<a class="card" href="https://www.youtube.com/watch?v=OmN1f43IHAM" target="_blank">
+    <img src="https://img.youtube.com/vi/OmN1f43IHAM/hqdefault.jpg" alt="الحلقة 1">
+   
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=35dxmgthnPM" target="_blank">
+    <img src="https://img.youtube.com/vi/35dxmgthnPM/hqdefault.jpg" alt="الحلقة 2">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=4nDI1qzd7q0" target="_blank">
+    <img src="https://img.youtube.com/vi/4nDI1qzd7q0/hqdefault.jpg" alt="الحلقة 3">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=2XxGvWAYFR8" target="_blank">
+    <img src="https://img.youtube.com/vi/2XxGvWAYFR8/hqdefault.jpg" alt="الحلقة 4">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=rubcM_-wNcA" target="_blank">
+    <img src="https://img.youtube.com/vi/rubcM_-wNcA/hqdefault.jpg" alt="الحلقة 5">
+   
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=oJ7rEc0D618" target="_blank">
+    <img src="https://img.youtube.com/vi/oJ7rEc0D618/hqdefault.jpg" alt="الحلقة 6">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=jGiF0hThaPs" target="_blank">
+    <img src="https://img.youtube.com/vi/jGiF0hThaPs/hqdefault.jpg" alt="الحلقة 7">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=0tmfqF6Ba_Y" target="_blank">
+    <img src="https://img.youtube.com/vi/0tmfqF6Ba_Y/hqdefault.jpg" alt="الحلقة 8">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=6Bp4vHI8YZQ" target="_blank">
+    <img src="https://img.youtube.com/vi/6Bp4vHI8YZQ/hqdefault.jpg" alt="الحلقة 9">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=nypTq7aRw3Q" target="_blank">
+    <img src="https://img.youtube.com/vi/nypTq7aRw3Q/hqdefault.jpg" alt="الحلقة 10">
+   
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=EN_F3Xvdxd0" target="_blank">
+    <img src="https://img.youtube.com/vi/EN_F3Xvdxd0/hqdefault.jpg" alt="الحلقة 11">
+   
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=Ivyznzn4pgA" target="_blank">
+    <img src="https://img.youtube.com/vi/Ivyznzn4pgA/hqdefault.jpg" alt="الحلقة 12">
+    
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=69haiJD-Nq8" target="_blank">
+    <img src="https://img.youtube.com/vi/69haiJD-Nq8/hqdefault.jpg" alt="الحلقة 13">
+   
+</a>
+
+<a class="card" href="https://www.youtube.com/watch?v=gFEeXifxln4" target="_blank">
+    <img src="https://img.youtube.com/vi/gFEeXifxln4/hqdefault.jpg" alt="الحلقة 14">
+    
+</a>
+
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
